@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizForge AI | Smart Quiz Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            QuizForge <span class="highlight">AI</span>
+        </div>
+
+        <div class="nav-right">
+
+            <button type="button" id="historyNavBtn" class="nav-history-btn">
+                📚 Quiz History
+            </button>
+
+            <div id="authNavButtons">
+                <button type="button" id="showLoginBtn" class="nav-history-btn">
+                    Login
+                </button>
+
+                <button type="button" id="showSignupBtn" class="nav-history-btn">
+                    Sign Up
+                </button>
+            </div>
+
+            <div id="userNavInfo" hidden>
+                <span id="loggedInUserName"></span>
+                <button type="button" id="logoutBtn" class="nav-history-btn">
+                    Logout
+                </button>
+            </div>
+
+            <div class="nav-tag">AI-Powered Learning</div>
+        </div>
+    </nav>
+
+
+    <!-- AUTHENTICATION SECTION -->
+    <section id="authSection" class="upload-card" style="max-width: 480px; margin: 40px auto;">
+
+        <!-- LOGIN FORM -->
+        <div id="loginFormContainer">
+
+            <div class="section-heading">
+                <h2>Welcome Back! 👋</h2>
+                <p>Login to continue your learning journey.</p>
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    Login →
+                </button>
+
+            </form>
+
+            <p id="loginMessage" role="status" aria-live="polite"></p>
+
+            <p style="text-align:center; margin-top:20px;">
+                Don't have an account?
+                <button type="button" id="switchToSignup" class="highlight">
+                    Create Account
+                </button>
+            </p>
+
+        </div>
+
+
+        <!-- SIGNUP FORM -->
+        <div id="signupFormContainer" hidden>
+
+            <div class="section-heading">
+                <h2>Create Your Account ✨</h2>
+                <p>Join QuizForge AI and make learning smarter.</p>
+            </div>
+
+            <form id="signupForm">
+
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input
+                        type="text"
+                        id="signupName"
+                        placeholder="Enter your name"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="signupEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input
+                        type="password"
+                        id="signupPassword"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        maxlength="72"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Re-enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    Create Account →
+                </button>
+
+            </form>
+
+            <p id="signupMessage" role="status" aria-live="polite"></p>
+
+            <p style="text-align:center; margin-top:20px;">
+                Already have an account?
+                <button type="button" id="switchToLogin" class="highlight">
+                    Login
+                </button>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="badge">✨ AI-Powered Quiz Generation</div>
+
+            <h1>
+                Turn Your Study Material Into
+                <span class="gradient-text">Smart Quizzes</span>
+            </h1>
+
+            <p class="subtitle">
+                Upload your study documents and let AI generate
+                interactive multiple-choice quizzes in seconds.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN CONTAINER -->
+    <main class="main-container">
+
+        <!-- UPLOAD SECTION -->
+        <section id="uploadSection" class="upload-card">
+
+            <div class="section-heading">
+                <h2>Create Your Quiz</h2>
+                <p>Upload your document and customize your quiz.</p>
+            </div>
+
+            <label for="fileInput" class="upload-area">
+
+                <div class="upload-icon">📄</div>
+
+                <h3>Upload Your Study Material</h3>
+
+                <p>
+                    Drag and drop your file here or
+                    <span class="highlight">browse files</span>
+                </p>
+
+                <span class="upload-note">
+                    PDF or DOCX · Maximum 50 MB
+                </span>
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    accept=".pdf,.docx"
+                    hidden
+                >
+
+            </label>
+
+            <div id="fileName" class="file-name"></div>
+
+            <div class="form-group">
+                <label for="questionCount">Number of Questions</label>
+
+                <select id="questionCount">
+                    <option value="10">10 Questions</option>
+                    <option value="20">20 Questions</option>
+                    <option value="30">30 Questions</option>
+                    <option value="40">40 Questions</option>
+                    <option value="50">50 Questions</option>
+                    <option value="60">60 Questions</option>
+                    <option value="70">70 Questions</option>
+                    <option value="80">80 Questions</option>
+                    <option value="90">90 Questions</option>
+                    <option value="100">100 Questions</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="difficultyLevel">Select Difficulty Level</label>
+
+                <select id="difficultyLevel">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                    <option value="mixed" selected>Mixed</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quizTimer">Quiz Duration</label>
+
+                <select id="quizTimer">
+                    <option value="0">No Time Limit</option>
+                    <option value="15">15 Minutes</option>
+                    <option value="30" selected>30 Minutes</option>
+                    <option value="45">45 Minutes</option>
+                    <option value="60">60 Minutes</option>
+                    <option value="custom">Custom Duration</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="customTimerGroup" hidden>
+                <label for="customTimer">Enter Duration (Minutes)</label>
+
+                <input
+                    type="number"
+                    id="customTimer"
+                    min="1"
+                    max="180"
+                    placeholder="Enter minutes (1–180)"
+                >
+
+                <p class="footer-note">
+                    Choose between 1 and 180 minutes.
+                </p>
+            </div>
+
+            <button id="generateBtn" class="generate-btn">
+                Generate My Quiz →
+            </button>
+
+            <p class="footer-note">
+                Powered by Gemini AI · Learn Smarter, Not Harder
+            </p>
+
+        </section>
+
+
+        <!-- QUIZ HISTORY SECTION -->
+        <section id="quizHistorySection" class="upload-card history-section">
+
+            <div class="history-header">
+
+                <div class="section-heading">
+                    <h2>📚 Quiz History</h2>
+                    <p>Track your previous attempts and monitor your progress.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="clearHistoryBtn"
+                    class="clear-history-btn"
+                >
+                    🗑 Clear History
+                </button>
+
+            </div>
+
+            <div class="history-stats">
+
+                <div class="history-stat-card">
+                    <span id="historyTotalQuizzes">0</span>
+                    <p>Total Quizzes</p>
+                </div>
+
+                <div class="history-stat-card">
+                    <span id="historyAverageScore">0%</span>
+                    <p>Average Score</p>
+                </div>
+
+                <div class="history-stat-card">
+                    <span id="historyBestScore">0%</span>
+                    <p>Best Score</p>
+                </div>
+
+            </div>
+
+            <div id="quizHistoryList" class="quiz-history-list">
+
+                <div class="history-empty-state">
+                    <div class="history-empty-icon">📖</div>
+                    <h3>No Quiz History Yet</h3>
+                    <p>
+                        Complete your first quiz and your results
+                        will automatically appear here.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUIZ SECTION -->
+        <section id="quizSection" class="upload-card" hidden>
+
+            <div class="quiz-header">
+                <div id="questionProgress">Question 1 of 10</div>
+                <div id="scoreDisplay">Answered: 0/10</div>
+            </div>
+
+            <div id="quizTimerDisplay" class="quiz-timer-display" hidden>
+                <span>⏱️ Time Remaining</span>
+                <strong id="timerCountdown">30:00</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <div class="question-palette-section">
+                <h3>Question Navigator</h3>
+
+                <div class="palette-legend">
+                    <span><span class="legend-dot current-dot"></span> Current</span>
+                    <span><span class="legend-dot answered-dot"></span> Answered</span>
+                    <span><span class="legend-dot unanswered-dot"></span> Unanswered</span>
+                    <span><span class="legend-dot review-dot"></span> Marked for Review</span>
+                </div>
+
+                <div id="questionPalette" class="question-palette"></div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="questionText">Question will appear here</h2>
+
+                <div id="optionsContainer"></div>
+
+                <div class="review-action-container">
+                    <button
+                        type="button"
+                        id="markReviewBtn"
+                        class="mark-review-btn"
+                    >
+                        ⚑ Mark for Review
+                    </button>
+
+                    <p id="reviewStatusText" class="review-status-text">
+                        You can mark this question to revisit it later.
+                    </p>
+                </div>
+            </div>
+
+            <div class="quiz-navigation">
+                <button id="previousBtn" class="nav-btn" disabled>
+                    ← Previous
+                </button>
+
+                <button id="nextBtn" class="nav-btn">
+                    Next →
+                </button>
+
+                <button id="submitQuizBtn" class="generate-btn" hidden>
+                    Submit Quiz
+                </button>
+            </div>
+
+            <div class="review-summary" id="reviewSummary">
+                <h3>Quiz Progress Summary</h3>
+
+                <div class="review-summary-stats">
+                    <div>
+                        <span id="summaryAnswered">0</span>
+                        <p>Answered</p>
+                    </div>
+
+                    <div>
+                        <span id="summaryUnanswered">0</span>
+                        <p>Unanswered</p>
+                    </div>
+
+                    <div>
+                        <span id="summaryMarked">0</span>
+                        <p>Marked for Review</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS SECTION -->
+        <section id="resultsSection" class="upload-card" hidden>
+
+            <div class="section-heading">
+                <h2>Quiz Completed! 🎉</h2>
+                <p>Here is your performance summary.</p>
+            </div>
+
+            <div class="results-summary">
+                <div class="final-score" id="finalScore">0/10</div>
+                <h3 id="performanceMessage">Great effort!</h3>
+                <p id="percentageDisplay">0% Score</p>
+            </div>
+
+            <div class="results-stats">
+                <div class="stat-card">
+                    <h3 id="correctCount">0</h3>
+                    <p>Correct Answers</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="incorrectCount">0</h3>
+                    <p>Incorrect Answers</p>
+                </div>
+            </div>
+
+            <div class="analytics-section">
+
+                <div class="analytics-heading">
+                    <h2>📊 Performance Analytics</h2>
+                    <p>Understand your quiz performance in detail.</p>
+                </div>
+
+                <div class="analytics-grid">
+
+                    <div class="analytics-card">
+                        <span class="analytics-icon">🎯</span>
+                        <h3 id="analyticsAccuracy">0%</h3>
+                        <p>Accuracy</p>
+                    </div>
+
+                    <div class="analytics-card">
+                        <span class="analytics-icon">⏱️</span>
+                        <h3 id="analyticsTime">0 min</h3>
+                        <p>Time Taken</p>
+                    </div>
+
+                    <div class="analytics-card">
+                        <span class="analytics-icon">📝</span>
+                        <h3 id="analyticsAttempted">0/0</h3>
+                        <p>Questions Attempted</p>
+                    </div>
+
+                    <div class="analytics-card">
+                        <span class="analytics-icon">⚑</span>
+                        <h3 id="analyticsMarked">0</h3>
+                        <p>Marked for Review</p>
+                    </div>
+
+                </div>
+
+                <div class="analytics-chart-card">
+                    <h3>Answer Distribution</h3>
+
+                    <div class="chart-legend">
+                        <span>
+                            <span class="chart-dot correct-chart-dot"></span>
+                            Correct
+                        </span>
+
+                        <span>
+                            <span class="chart-dot incorrect-chart-dot"></span>
+                            Incorrect / Unanswered
+                        </span>
+                    </div>
+
+                    <div class="analytics-bar">
+                        <div
+                            id="correctBar"
+                            class="analytics-bar-correct"
+                            style="width: 0%"
+                        ></div>
+
+                        <div
+                            id="incorrectBar"
+                            class="analytics-bar-incorrect"
+                            style="width: 100%"
+                        ></div>
+                    </div>
+
+                    <div class="chart-values">
+                        <span id="chartCorrectValue">Correct: 0</span>
+                        <span id="chartIncorrectValue">Incorrect: 0</span>
+                    </div>
+                </div>
+
+                <div class="analytics-feedback">
+                    <h3>💡 Performance Insights</h3>
+                    <p id="analyticsFeedback">
+                        Your personalized performance feedback will appear here.
+                    </p>
+                </div>
+
+                <div class="difficulty-analysis">
+                    <h3>Difficulty Analysis</h3>
+                    <p id="difficultyFeedback">
+                        Difficulty-wise performance will appear here when available.
+                    </p>
+                    <div id="difficultyBreakdown"></div>
+                </div>
+
+                <div class="weak-areas">
+                    <h3>📚 Areas to Improve</h3>
+                    <div id="weakAreasContainer">
+                        <p>Areas needing improvement will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="answer-review-section">
+                <h2>Answer Review</h2>
+                <p>
+                    Review your answers and understand the correct solutions.
+                </p>
+                <div id="answerReviewContainer"></div>
+            </div>
+
+            <button id="retakeBtn" class="generate-btn">
+                ↻ Generate Another Quiz
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
