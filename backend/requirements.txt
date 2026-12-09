@@ -71,3 +71,8 @@ websockets==17.4
 xxhash==4.1.0
 zstandard==0.25.0
 psycopg2-binary
+
+SQLAlchemy
+python-jose[cryptography]
+passlib[bcrypt]
+email-validator
