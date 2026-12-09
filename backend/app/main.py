@@ -6,6 +6,11 @@ from app.document_processor import extract_text
 from app.mcq_generator import generate_mcqs
 from app.auth import router as auth_router
 
+# DATABASE IMPORTS
+from app.database import Base, engine
+from app.models import User
+
+
 # ============================================
 # INITIALIZE FASTAPI
 # ============================================
@@ -15,6 +20,21 @@ app = FastAPI(
     description="AI-powered MCQ generation platform",
     version="1.0.0"
 )
+
+
+# ============================================
+# DATABASE INITIALIZATION
+# ============================================
+
+@app.on_event("startup")
+def create_database_tables():
+    try:
+        Base.metadata.create_all(bind=engine)
+        print("Database tables created successfully!")
+    except Exception as e:
+        print("DATABASE INITIALIZATION ERROR:", repr(e))
+        raise
+
 
 # ============================================
 # CORS CONFIGURATION
@@ -28,11 +48,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # ============================================
 # AUTHENTICATION ROUTER
 # ============================================
 
 app.include_router(auth_router)
+
 
 # ============================================
 # FILE CONFIGURATION
@@ -43,6 +65,7 @@ MAX_FILE_SIZE = 50 * 1024 * 1024
 ALLOWED_EXTENSIONS = [".pdf", ".docx"]
 
 ALLOWED_DIFFICULTIES = ["easy", "medium", "hard", "mixed"]
+
 
 # ============================================
 # ROOT ENDPOINT
@@ -55,6 +78,7 @@ def home():
         "status": "Backend is running successfully"
     }
 
+
 # ============================================
 # HEALTH CHECK
 # ============================================
@@ -65,6 +89,7 @@ def health_check():
         "status": "healthy",
         "message": "QuizForge AI backend is running"
     }
+
 
 # ============================================
 # FILE UPLOAD ENDPOINT
@@ -114,6 +139,7 @@ async def upload_file(file: UploadFile = File(...)):
             status_code=500,
             detail=f"File processing failed: {str(e)}"
         )
+
 
 # ============================================
 # GENERATE MCQS ENDPOINT
